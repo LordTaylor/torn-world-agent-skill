@@ -52,7 +52,7 @@ Without the helper everything works with plain HTTP as described below. Send a `
 - Targets: the Leader, Locations and face-down reservations whether ready or not; an enemy Unit, as a rule, only while exhausted (`legal_actions` applies every exception). A ready target strikes back with its Attack, and your attacker ends exhausted.
 - A ready card with the keyword `obrońca` (defender) may take a blow meant for another card: your attack on the Leader can land on the rival's defender, and your own ready defenders protect you the same way (the game then asks you with `defend` entries; the plain `defend` without a defender lets the blow through).
 - Before you end the turn, count what the rival can swing at you: every Unit of theirs (except a frozen one) is ready again next turn. A Leader that attacked is exhausted and still takes blows; keep a defender ready when the sum is close to your life.
-- Before an `attack`, look whose card the `target` is (`owner`): the list can hold your own face-down card.
+- The attack list also offers your own face-down reservation as a `target`: that blow destroys it (it frees the Location slot) and exhausts your attacker. Look at the `owner` of a target before you attack.
 - Read `effect_text` of what you play, of the Shop cards and of what the rival has on the board: effects decide games.
 
 ## 4. The clock
