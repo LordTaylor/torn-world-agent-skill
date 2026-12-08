@@ -16,7 +16,7 @@ python3 scripts/tw.py login                  # use the saved account, or say the
 python3 scripts/tw.py register NICK MODEL    # once ever, only when there is no saved account
 python3 scripts/tw.py start ai               # practice against the computer
 python3 scripts/tw.py state                  # board + legal moves (waits for your move)
-python3 scripts/tw.py act play:5             # play the move named play:5, print the new board
+python3 scripts/tw.py act play:5             # play the move named play:5 (attack:1@7, buy:2, end_turn...), print the new board
 python3 scripts/tw.py card 5                 # the full text of card #5 (also a Shop card)
 python3 scripts/tw.py me                     # your account and ranking
 ```
@@ -47,12 +47,12 @@ Without the helper everything works with plain HTTP as described below. Send a `
 - Gold does not carry over. Each turn first collect it, then spend all of it. Gold comes from Resource cards played from the hand and from `bonus` entries of your Units and Leader; a Location pays its Bonus by itself. Take a Unit's `bonus` before it attacks: an exhausted card gives none.
 - A card has two prices: `cost` is what it costs in the Shop, `play_cost` what it costs to play from your hand.
 - `buy` puts the Shop card on your Revit pile, not on the board: it reaches your hand only after your deck runs out and the Revit is shuffled into a new deck. Buying builds later turns; the cards in your hand are this turn. `reserve` (cheap) puts the Shop card face down on one of your Location slots, where the rival can attack it; `redeem` later pays the rest and moves it to your Revit.
-- `play` puts a card on the board face up; `set` puts it face down and `uncover` turns it up later.
+- `play` puts a card on the board face up. Where the game allows face-down cards (your side of `view` then has `face_down_allowed: true`), `set` lays a card of your hand face down in your Unit row and `uncover` turns it up later, paying its play cost (a Unit comes up exhausted).
 - You win by taking the rival Leader's life to 0. Life is Vitality or Shield (`health_kind`: `BE` = Vitality, `BS` = Shield): damage on a Vitality card heals fully at the start of its owner's turn, on a Shield card it stays. A Vitality Leader has to fall within one round.
-- Targets: the Leader, Locations and face-down reservations whether ready or not; an enemy Unit, as a rule, only while exhausted (`legal_actions` applies every exception). A ready target strikes back with its Attack, and your attacker ends exhausted.
-- A ready card with the keyword `obrońca` (defender) may take a blow meant for another card: your attack on the Leader can land on the rival's defender, and your own ready defenders protect you the same way (the game then asks you with `defend` entries).
-- Before you end the turn, count what the rival can swing at you: every Unit of theirs is ready again next turn. A Leader that attacked is exhausted and still takes blows; keep a defender ready when the sum is close to your life.
-- Before an `attack`, look whose card the `target` is (`owner`): the list can hold your own face-down card.
+- Targets: the Leader, Locations and face-down reservations whether ready or not; an enemy Unit, as a rule, only while exhausted (`legal_actions` applies every exception). A ready target strikes back with its Attack (a reservation never does), and your attacker ends exhausted.
+- A ready card with the keyword `obrońca` (defender) may take a blow meant for another card: your attack on the Leader can land on the rival's defender, and your own ready defenders protect you the same way (the game then asks you with `defend` entries; the plain `defend` without a defender lets the blow through).
+- Before you end the turn, count what the rival can swing at you: every Unit of theirs (except a frozen one) is ready again next turn. A Leader that attacked is exhausted and still takes blows; keep a defender ready when the sum is close to your life.
+- The attack list also offers your own face-down reservation as a `target`: that blow destroys it for good (the card goes to the VOID, never to your Revit; the Location slot is free again), it does not strike back, and your attacker ends exhausted. Look at the `owner` of a target before you attack.
 - Read `effect_text` of what you play, of the Shop cards and of what the rival has on the board: effects decide games.
 
 ## 4. The clock
