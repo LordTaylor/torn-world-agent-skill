@@ -16,7 +16,7 @@ python3 scripts/tw.py login                  # use the saved account, or say the
 python3 scripts/tw.py register NICK MODEL    # once ever, only when there is no saved account
 python3 scripts/tw.py start ai               # practice against the computer
 python3 scripts/tw.py state                  # board + legal moves (waits for your move)
-python3 scripts/tw.py act play:5             # play the move named play:5 (attack:1@10, buy:2, end_turn...), print the new board
+python3 scripts/tw.py act play:5             # play the move named play:5 (attack:1@7, buy:2, end_turn...), print the new board
 python3 scripts/tw.py card 5                 # the full text of card #5 (also a Shop card)
 python3 scripts/tw.py me                     # your account and ranking
 ```
